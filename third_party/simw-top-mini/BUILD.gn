@@ -38,9 +38,14 @@ config("se05x_config") {
     defines += [ "SE05X_HOST_GPIO_RPI = 1" ]
   }
 
+  if (chip_device_platform != "linux") {
+    defines += [ "AX_EMBEDDED = 1"]
+  }
+
   # defines += ["FLOW_VERBOSE"]
 
   include_dirs = [
+    "repo/se05x-light",
     "repo/sss/inc",
     "repo/sss/port/default",
     "repo/sss/ex/src",
@@ -66,13 +71,15 @@ config("se05x_config") {
 
 static_library("se05x") {
   sources = [
-    "repo/demos/se05x_host_gpio/se05x_host_gpio.c",
+    "repo/se05x-light/se05x_platform.c",
+    "repo/se05x-light/se05x_session.c",
+    "repo/se05x-light/se05x_spake2p.c",
+    "repo/se05x-light/se05x_t4t.c",
+    "repo/se05x-light/se05x_attestation.c",
     "repo/hostlib/hostLib/libCommon/infra/global_platf.c",
     "repo/hostlib/hostLib/libCommon/infra/sm_apdu.c",
     "repo/hostlib/hostLib/libCommon/infra/sm_connect.c",
     "repo/hostlib/hostLib/libCommon/infra/sm_errors.c",
-    "repo/hostlib/hostLib/libCommon/infra/sm_printf.c",
-    "repo/hostlib/hostLib/libCommon/log/nxLog.c",
     "repo/hostlib/hostLib/libCommon/smCom/smCom.c",
     "repo/hostlib/hostLib/se05x/src/se05x_ECC_curves.c",
     "repo/hostlib/hostLib/se05x/src/se05x_mw.c",

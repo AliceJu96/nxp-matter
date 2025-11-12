@@ -51,11 +51,6 @@
 	url = https://github.com/FreeRTOS/FreeRTOS-Kernel.git
 	branch  = V10.3.1-kernel-only
 	platforms = ameba,cc13xx_26xx,bouffalolab,esp32,infineon,qpg,cc32xx,realtek
-[submodule "simw-top-mini"]
-	path = third_party/simw-top-mini/repo
-	url = https://github.com/NXP/plug-and-trust.git
-	branch  = int/CHIPSE_Release
-	platforms = nxp
 [submodule "third_party/openthread/ot-nxp"]
 	path = third_party/openthread/ot-nxp
 	url = https://github.com/NXP/ot-nxp.git
@@ -331,3 +326,7 @@
 	url = https://github.com/awslabs/amazon-kinesis-video-streams-webrtc-sdk-c
 	platforms = esp32
 	recursive = true
+[submodule "third_party/simw-top-mini/repo"]
+	path = third_party/simw-top-mini/repo
+	url = https://github.com/AliceJu96/se05x-light.git
+	branch = int/CHIPSE_Release

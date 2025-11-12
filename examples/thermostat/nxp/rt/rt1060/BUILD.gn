@@ -17,6 +17,7 @@ import("//build_overrides/chip.gni")
 import("//build_overrides/nxp_sdk.gni")
 import("//build_overrides/openthread.gni")
 import("${chip_root}/src/platform/device.gni")
+import("${chip_root}/src/platform/nxp/crypto/nxp_crypto.gni")
 
 #allows to get common NXP SDK gn options
 import("${nxp_sdk_build_root}/nxp_sdk.gni")
@@ -130,6 +131,7 @@ rt_executable("thermostat") {
   defines = [
     "CONFIG_RENDEZVOUS_MODE=7",
     "CONFIG_APP_FREERTOS_OS=1",
+    "SE05X_PLATFORM_CONFIG_HEADER=\"config/se05x_rt1060evkc_config.h\""
   ]
 
   if (chip_enable_openthread) {
@@ -144,6 +146,8 @@ rt_executable("thermostat") {
   }
 
   include_dirs = [
+    "//src",
+    "${chip_root}/${nxp_crypto_mw_root}",
     "../../common/main/include",
     "../../common/main",
     "${chip_root}/examples/all-clusters-app/all-clusters-common/include",
@@ -160,6 +164,7 @@ rt_executable("thermostat") {
     "../../common/main/include/AppTask.h",
     "../../common/main/include/DeviceCallbacks.h",
     "../../common/main/main.cpp",
+    "//src/port/se05x_rt1060_platform.c"
   ]
 
   if (chip_enable_ble) {
@@ -215,6 +220,7 @@ rt_executable("thermostat") {
     "${chip_root}/examples/${app_common_folder}",
     "${chip_root}/src/app/clusters/network-commissioning:network-commissioning",
     "${chip_root}/src/setup_payload:onboarding-codes-utils",
+    "${chip_root}/src/platform/nxp/crypto/se05x:nxp_crypto_lib",
   ]
 
   if (nxp_enable_matter_cli) {
