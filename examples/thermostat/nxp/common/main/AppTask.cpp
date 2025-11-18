@@ -34,13 +34,13 @@ using namespace chip;
 
 void ThermostatApp::AppTask::PreInitMatterStack()
 {
+    se05x_platform_init();
+    
     ChipLogProgress(DeviceLayer, "Welcome to NXP thermostat Demo App");
 }
 
 void ThermostatApp::AppTask::PostInitMatterStack()
 {
-    se05x_platform_init();
-
 #if CHIP_DEVICE_CONFIG_ENABLE_CHIPOBLE
 #ifdef APP_BT_DEVICE_NAME
     chip::DeviceLayer::ConnectivityMgr().SetBLEDeviceName(APP_BT_DEVICE_NAME);
